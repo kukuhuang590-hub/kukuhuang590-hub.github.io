@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /*?*preview=
+Disallow: /*?*draft=
+
+Sitemap: https://kukuhuang590-hub.github.io/sitemap.xml
