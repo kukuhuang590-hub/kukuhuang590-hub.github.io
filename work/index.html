@@ -6,7 +6,7 @@
   <title>作品档案 · Ey杰杰剪辑室</title>
   <link rel="icon" href="/assets/edit-mark.svg" type="image/svg+xml">
 
-  <link rel="stylesheet" href="/edit.css?v=03cbe208d0"><script type="module" src="/js/main.js?v=03cbe208d0"></script>
+  <link rel="stylesheet" href="/edit.css?v=12fe04bd49"><script type="module" src="/js/main.js?v=12fe04bd49"></script>
 </head>
 <body id="top" data-route="/work/">
   <a class="skip" href="#main">跳到正文</a>
@@ -198,23 +198,26 @@
           </div>
         </article>
     </div>
-    <ul class="screen-facts"><li><strong>4</strong> 类产品场景</li><li><strong>16:9</strong> 原片画幅</li><li><strong>3</strong> 档播放清晰度</li></ul>
+    <ul class="screen-facts"><li><strong>4</strong> 类产品场景</li><li><strong>16:9</strong> 原片画幅</li><li><strong>1080p</strong> 默认播放</li></ul>
   </section><section class="section grade-section" id="grading" aria-labelledby="grade-title">
     <div class="shell grade-grid">
       <div class="grade-copy">
-        <div class="section-heading" data-reveal><p class="index-label">COLOR &amp; SOUND / 后期</p><h2 id="grade-title"><span>用色彩和声音，</span><wbr><span>讲清卖点。</span></h2><p class="subcopy">拖动分隔线，查看同一帧的低饱和示意与成片色彩。</p></div>
+        <div class="section-heading" data-reveal><p class="index-label">COLOR &amp; SOUND / 后期</p><h2 id="grade-title"><span>用色彩和声音，</span><wbr><span>讲清卖点。</span></h2><p class="subcopy">播放救生衣第三版，拖动分隔线，对比同一镜头的低饱和示意与成片色彩。</p></div>
         <ul class="checklist"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> 保留产品质感和环境光色</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> 用音效和配乐标出动作节奏</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> 给字幕和功能信息留出空间</li></ul>
-        <a class="action" href="/media/hd/f09-avc.mp4" data-film="f09" aria-label="播放 AirMars F09 智能蓝牙 FM 眼镜">看这部成片<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 12 7-12 7Z" fill="currentColor" stroke="none"/></svg></a>
+        <a class="action" href="/media/hd/life-jacket-v3-avc.mp4" data-film="life-jacket-v3" aria-label="播放 救生衣宣传片 · 第三版">看这部成片<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 12 7-12 7Z" fill="currentColor" stroke="none"/></svg></a>
       </div>
-      <div class="grade-preview">
+      <div class="grade-preview" data-loop-preview>
         <div class="compare" data-compare>
-          <img src="/assets/grade-frame.webp" alt="智能眼镜宣传片的逆光人像成片" loading="lazy" decoding="async" >
-          <img src="/assets/grade-frame.webp" alt="" loading="lazy" decoding="async" class="compare-raw" aria-hidden="true">
+          <img src="/assets/grade-life-jacket-v3.webp" alt="救生衣宣传片第三版的海边穿戴场景" loading="lazy" decoding="async" width="1920" height="1080">
+          <video id="grading-clip" data-loop-src="/media/loops/life-jacket-v3-grade.mp4" width="1920" height="1080" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <div class="compare-raw" aria-hidden="true"></div>
           <div class="compare-labels"><span>低饱和示意</span><span>成片色彩</span></div>
           <div class="compare-pointer" aria-hidden="true"><span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-13-5h18"/></svg></span></div>
           <input type="range" min="0" max="100" step="2" value="50" aria-label="拖动比较调色" hidden>
         </div>
-        <p class="caption"><span>GRADE CHECK</span> <span>AirMars F09 智能蓝牙 FM 眼镜</span></p>
+        <div class="caption grade-caption"><button class="clip-toggle" type="button" data-loop-toggle="对比" aria-controls="grading-clip" hidden>
+    <span class="clip-play"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 12 7-12 7Z" fill="currentColor" stroke="none"/></svg></span><span class="clip-pause"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14m6-14v14" stroke-width="2.4"/></svg></span><span data-loop-label>播放对比</span>
+  </button><span>救生衣宣传片 · 第三版</span></div>
       </div>
     </div>
   </section><section class="shell work-categories" aria-label="作品类型"><p>作品类型</p>

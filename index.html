@@ -6,7 +6,7 @@
   <title>产品影像与广告剪辑 · Ey杰杰剪辑室</title>
   <link rel="icon" href="/assets/edit-mark.svg" type="image/svg+xml">
 
-  <link rel="stylesheet" href="/edit.css?v=03cbe208d0"><script type="module" src="/js/main.js?v=03cbe208d0"></script>
+  <link rel="stylesheet" href="/edit.css?v=12fe04bd49"><script type="module" src="/js/main.js?v=12fe04bd49"></script>
 </head>
 <body id="top" data-route="/">
   <a class="skip" href="#main">跳到正文</a>
@@ -22,11 +22,11 @@
     </div>
     <noscript><nav class="shell no-script-nav" aria-label="页面导航"><a href="/" aria-current="page">首页</a><a href="/work/">作品</a><a href="/services/">服务</a><a href="/about/">关于</a><a href="/contact/">联系</a></nav></noscript>
   </header>
-  <main id="main" tabindex="-1"><section class="hero" id="hero" aria-labelledby="hero-title" data-parallax>
-    <picture class="hero-art" aria-hidden="true" data-depth=".17">
-    <source media="(max-width: 640px)" srcset="/assets/editing-desk-mobile.webp">
-    <img src="/assets/editing-desk.webp" alt="" width="1536" height="960" fetchpriority="high" decoding="async">
-  </picture>
+  <main id="main" tabindex="-1"><section class="hero" id="hero" aria-labelledby="hero-title" data-parallax data-loop-preview>
+    <div class="hero-art hero-art--video" data-depth=".17" aria-hidden="true">
+      <img src="/assets/hero-speaker.webp" alt="" width="854" height="480" fetchpriority="high" decoding="async">
+      <video id="hero-background" data-loop-src="/media/loops/hero-speaker.mp4" width="854" height="480" muted playsinline loop preload="none"></video>
+    </div>
     <div class="shell hero-grid">
       <div class="hero-copy" data-depth="-.05">
         <p class="hero-label" data-reveal><i></i> AI 产品影像 <span>／</span> 深圳</p>
@@ -57,7 +57,9 @@
         </div></div>
       </aside>
     </div>
-    <div class="shell hero-footer"><a href="#work">浏览作品集 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a><span>EY JIEJIE / EDITING PORTFOLIO</span></div>
+    <div class="shell hero-footer"><a href="#work">浏览作品集 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a><button class="clip-toggle" type="button" data-loop-toggle="背景" aria-controls="hero-background" hidden>
+    <span class="clip-play"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 12 7-12 7Z" fill="currentColor" stroke="none"/></svg></span><span class="clip-pause"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14m6-14v14" stroke-width="2.4"/></svg></span><span data-loop-label>播放背景</span>
+  </button></div>
   </section><section class="section shell exposure" id="scenes" aria-labelledby="scenes-title">
     <div class="section-heading" data-reveal><p class="index-label">SCREEN TEST / 场景预览</p><h2 id="scenes-title">每一类产品，都有自己的出场方式。</h2><p class="subcopy">水上运动看动作，家电看操作，穿戴和音频看使用情境。点开任一作品播放成片。</p></div>
     <p class="screen-hint">左右滑动查看更多</p>
@@ -152,25 +154,28 @@
           </div>
         </article>
     </div>
-    <ul class="screen-facts"><li><strong>4</strong> 类产品场景</li><li><strong>16:9</strong> 原片画幅</li><li><strong>3</strong> 档播放清晰度</li></ul>
+    <ul class="screen-facts"><li><strong>4</strong> 类产品场景</li><li><strong>16:9</strong> 原片画幅</li><li><strong>1080p</strong> 默认播放</li></ul>
   </section><div class="ribbons " aria-hidden="true">
     <div class="ribbon line--green" data-marquee="-37"><div class="ribbon-track"><div class="ribbon-group"><span>产品 TVC</span><i>/</i><span class="outline-type">电商广告</span><i>/</i><span>AI 视觉</span><i>/</i><span class="outline-type">功能演示</span><i>/</i><span>剪辑与后期</span><i>/</i><span class="outline-type">色彩与声音</span><i>/</i><span>产品 TVC</span><i>/</i><span class="outline-type">电商广告</span><i>/</i><span>AI 视觉</span><i>/</i><span class="outline-type">功能演示</span><i>/</i><span>剪辑与后期</span><i>/</i><span class="outline-type">色彩与声音</span><i>/</i><span>产品 TVC</span><i>/</i><span class="outline-type">电商广告</span><i>/</i><span>AI 视觉</span><i>/</i><span class="outline-type">功能演示</span><i>/</i><span>剪辑与后期</span><i>/</i><span class="outline-type">色彩与声音</span><i>/</i></div><div class="ribbon-group"><span>产品 TVC</span><i>/</i><span class="outline-type">电商广告</span><i>/</i><span>AI 视觉</span><i>/</i><span class="outline-type">功能演示</span><i>/</i><span>剪辑与后期</span><i>/</i><span class="outline-type">色彩与声音</span><i>/</i><span>产品 TVC</span><i>/</i><span class="outline-type">电商广告</span><i>/</i><span>AI 视觉</span><i>/</i><span class="outline-type">功能演示</span><i>/</i><span>剪辑与后期</span><i>/</i><span class="outline-type">色彩与声音</span><i>/</i><span>产品 TVC</span><i>/</i><span class="outline-type">电商广告</span><i>/</i><span>AI 视觉</span><i>/</i><span class="outline-type">功能演示</span><i>/</i><span>剪辑与后期</span><i>/</i><span class="outline-type">色彩与声音</span><i>/</i></div></div></div><div class="ribbon line--paper" data-marquee="37"><div class="ribbon-track"><div class="ribbon-group"><span>色彩与声音</span><i>/</i><span class="outline-type">剪辑与后期</span><i>/</i><span>功能演示</span><i>/</i><span class="outline-type">AI 视觉</span><i>/</i><span>电商广告</span><i>/</i><span class="outline-type">产品 TVC</span><i>/</i><span>色彩与声音</span><i>/</i><span class="outline-type">剪辑与后期</span><i>/</i><span>功能演示</span><i>/</i><span class="outline-type">AI 视觉</span><i>/</i><span>电商广告</span><i>/</i><span class="outline-type">产品 TVC</span><i>/</i><span>色彩与声音</span><i>/</i><span class="outline-type">剪辑与后期</span><i>/</i><span>功能演示</span><i>/</i><span class="outline-type">AI 视觉</span><i>/</i><span>电商广告</span><i>/</i><span class="outline-type">产品 TVC</span><i>/</i></div><div class="ribbon-group"><span>色彩与声音</span><i>/</i><span class="outline-type">剪辑与后期</span><i>/</i><span>功能演示</span><i>/</i><span class="outline-type">AI 视觉</span><i>/</i><span>电商广告</span><i>/</i><span class="outline-type">产品 TVC</span><i>/</i><span>色彩与声音</span><i>/</i><span class="outline-type">剪辑与后期</span><i>/</i><span>功能演示</span><i>/</i><span class="outline-type">AI 视觉</span><i>/</i><span>电商广告</span><i>/</i><span class="outline-type">产品 TVC</span><i>/</i><span>色彩与声音</span><i>/</i><span class="outline-type">剪辑与后期</span><i>/</i><span>功能演示</span><i>/</i><span class="outline-type">AI 视觉</span><i>/</i><span>电商广告</span><i>/</i><span class="outline-type">产品 TVC</span><i>/</i></div></div></div>
   </div><section class="section grade-section" id="grading" aria-labelledby="grade-title">
     <div class="shell grade-grid">
       <div class="grade-copy">
-        <div class="section-heading" data-reveal><p class="index-label">COLOR &amp; SOUND / 后期</p><h2 id="grade-title"><span>用色彩和声音，</span><wbr><span>讲清卖点。</span></h2><p class="subcopy">拖动分隔线，查看同一帧的低饱和示意与成片色彩。</p></div>
+        <div class="section-heading" data-reveal><p class="index-label">COLOR &amp; SOUND / 后期</p><h2 id="grade-title"><span>用色彩和声音，</span><wbr><span>讲清卖点。</span></h2><p class="subcopy">播放救生衣第三版，拖动分隔线，对比同一镜头的低饱和示意与成片色彩。</p></div>
         <ul class="checklist"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> 保留产品质感和环境光色</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> 用音效和配乐标出动作节奏</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> 给字幕和功能信息留出空间</li></ul>
-        <a class="action" href="/media/hd/f09-avc.mp4" data-film="f09" aria-label="播放 AirMars F09 智能蓝牙 FM 眼镜">看这部成片<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 12 7-12 7Z" fill="currentColor" stroke="none"/></svg></a>
+        <a class="action" href="/media/hd/life-jacket-v3-avc.mp4" data-film="life-jacket-v3" aria-label="播放 救生衣宣传片 · 第三版">看这部成片<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 12 7-12 7Z" fill="currentColor" stroke="none"/></svg></a>
       </div>
-      <div class="grade-preview">
+      <div class="grade-preview" data-loop-preview>
         <div class="compare" data-compare>
-          <img src="/assets/grade-frame.webp" alt="智能眼镜宣传片的逆光人像成片" loading="lazy" decoding="async" >
-          <img src="/assets/grade-frame.webp" alt="" loading="lazy" decoding="async" class="compare-raw" aria-hidden="true">
+          <img src="/assets/grade-life-jacket-v3.webp" alt="救生衣宣传片第三版的海边穿戴场景" loading="lazy" decoding="async" width="1920" height="1080">
+          <video id="grading-clip" data-loop-src="/media/loops/life-jacket-v3-grade.mp4" width="1920" height="1080" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <div class="compare-raw" aria-hidden="true"></div>
           <div class="compare-labels"><span>低饱和示意</span><span>成片色彩</span></div>
           <div class="compare-pointer" aria-hidden="true"><span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-13-5h18"/></svg></span></div>
           <input type="range" min="0" max="100" step="2" value="50" aria-label="拖动比较调色" hidden>
         </div>
-        <p class="caption"><span>GRADE CHECK</span> <span>AirMars F09 智能蓝牙 FM 眼镜</span></p>
+        <div class="caption grade-caption"><button class="clip-toggle" type="button" data-loop-toggle="对比" aria-controls="grading-clip" hidden>
+    <span class="clip-play"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 12 7-12 7Z" fill="currentColor" stroke="none"/></svg></span><span class="clip-pause"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14m6-14v14" stroke-width="2.4"/></svg></span><span data-loop-label>播放对比</span>
+  </button><span>救生衣宣传片 · 第三版</span></div>
       </div>
     </div>
   </section><section class="section shell services-section" id="services" aria-labelledby="services-title">
@@ -300,7 +305,7 @@
     <div class="scope-grid" data-stagger><article class="analysis-card" data-reveal><p class="index-label">场景叙事</p><h3>先让观众进入水上场景</h3><p>浅水奔跑拉起节奏，码头穿戴把画面收近到前襟和扣带。海钓段用前袋、鱼饵和抛竿交代实际用途，片尾三款同框，便于比较配色。</p><a href="/projects/life-jacket-v3/">救生衣宣传片 · 第三版 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></article><article class="analysis-card" data-reveal><p class="index-label">功能演示</p><h3>把操作讲成一条完整动作</h3><p>皱衬衫先交代使用问题，挂烫与平烫分别保留手、工作面和衣料同框。补水镜头连着取下、接水和回装，观众能跟上操作顺序。</p><a href="/projects/garment-steamer/">LAFAVRI 手持吸烫机 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></article><article class="analysis-card" data-reveal><p class="index-label">画面表达</p><h3>把看不见的功能放进画面</h3><p>用手指接触镜腿提示操作位置，在人物旁留出空间显示音乐和来电信息。镜片变化用逆光侧脸表现，再用产品近景确认颜色。</p><a href="/projects/f09/">AirMars F09 智能蓝牙 FM 眼镜 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></article></div>
   </section><section class="section shell faq" id="faq" aria-labelledby="faq-title">
     <div class="section-heading" data-reveal><p class="index-label">FAQ / 合作前</p><h2 id="faq-title">项目开始前，常问的几件事。</h2></div>
-    <div class="faq-list"><details name="ey-faq"><summary>开始前需要我提供什么？<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>产品图、功能规格、目标人群、发布渠道和参考风格都很有帮助。如果已有运营数据或用户反馈，也可以一并发来。</p></details><details name="ey-faq"><summary>只有产品图，也能制作视频吗？<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>可以从产品多角度照片和准确尺寸开始。先看素材是否能支撑产品外观与动作，再确认适合采用 AI 生成还是现有素材剪辑。</p></details><details name="ey-faq"><summary>能同时交付横屏和竖屏吗？<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>可以在立项时确认所需画幅。需要双比例时，会提前安排人物、产品和字幕的安全区。</p></details><details name="ey-faq"><summary>怎样确定周期、费用和修改范围？<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>根据时长、镜头数量、制作方式和交付版本确认。开始制作前先对齐分镜、排期、费用和修改范围。</p></details><details name="ey-faq"><summary>片中的音乐和素材怎么安排？<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>先明确使用范围和平台，再选择匹配的音乐和素材。若由你提供素材，可在项目开始时一起核对使用权限。</p></details></div>
+    <div class="faq-list"><details name="ey-faq"><summary>开始前需要我提供什么？<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>产品图、功能规格、目标人群、发布渠道和参考风格都很有帮助。如果已有运营数据或用户反馈，也可以一并发来。</p></details><details name="ey-faq"><summary>只有产品图，也能制作视频吗？<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>可以从产品多角度照片和准确尺寸开始。先看素材是否能支撑产品外观与动作，再确认适合采用 AI 生成还是现有素材剪辑。</p></details><details name="ey-faq"><summary>做视频前需要注意什么？<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>先确认视频给谁看、产品在哪儿用、最想让观众记住哪个卖点，再定发布平台、画幅和交付时间。如果同一支片要做横竖两个版本，分镜时就给人物、产品和字幕留出裁切空间。</p></details><details name="ey-faq"><summary>怎样确定周期、费用和修改范围？<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>根据时长、镜头数量、制作方式和交付版本确认。开始制作前先对齐分镜、排期、费用和修改范围。</p></details><details name="ey-faq"><summary>片中的音乐和素材怎么安排？<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>先明确使用范围和平台，再选择匹配的音乐和素材。若由你提供素材，可在项目开始时一起核对使用权限。</p></details></div>
   </section><section class="section shell contact" id="contact" aria-labelledby="contact-title">
     <div class="contact-frame" data-reveal>
       <div class="section-heading" data-reveal><p class="index-label">CONTACT / 项目沟通</p><h2 id="contact-title">下一支片，先聊卖点。</h2><p class="subcopy">带上产品、受众和发布场景，我们一起梳理片子要讲什么。</p></div>
