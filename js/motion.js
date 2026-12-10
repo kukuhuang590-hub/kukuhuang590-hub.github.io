@@ -1,5 +1,5 @@
-import { animateSpring, springEasing, stagger } from "./spring.js";
-import { mountDepth } from "./stage-motion.js";
+import { animateSpring, springEasing, stagger } from "./spring.js?v=03cbe208d0";
+import { mountDepth } from "./stage-motion.js?v=03cbe208d0";
 const preference = matchMedia("(prefers-reduced-motion: reduce)");
 const desktop = matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine)");
 const finePointer = matchMedia("(pointer: fine)");

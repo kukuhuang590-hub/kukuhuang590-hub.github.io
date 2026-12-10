@@ -1,6 +1,6 @@
-import { bindDialog, wireDevices, wirePlayer } from "./player.js";
-import { motionAllowed, mountMotion } from "./motion.js";
-import { wireContact, wireFilters, wireGallery, wireShotBreakdown } from "./pages.js";
+import { bindDialog, wireDevices, wirePlayer } from "./player.js?v=03cbe208d0";
+import { motionAllowed, mountMotion } from "./motion.js?v=03cbe208d0";
+import { wireContact, wireFilters, wireGallery, wireShotBreakdown } from "./pages.js?v=03cbe208d0";
 function navigation() {
     const header = document.querySelector("#masthead");
     const progress = header?.querySelector(".progress i");

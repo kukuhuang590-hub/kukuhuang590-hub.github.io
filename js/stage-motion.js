@@ -1,4 +1,4 @@
-import { animateSpring, stagger } from "./spring.js";
+import { animateSpring, stagger } from "./spring.js?v=03cbe208d0";
 export function mountDepth(allowed, desktop, track, signal) {
     const scene = document.querySelector(".screens");
     const layers = Array.from(document.querySelectorAll("[data-parallax]"), (panel) => ({

@@ -1,6 +1,6 @@
-import { motionAllowed, trackInteraction } from "./motion.js";
-import { bindDialog } from "./player.js";
-import { animateSpring } from "./spring.js";
+import { motionAllowed, trackInteraction } from "./motion.js?v=03cbe208d0";
+import { bindDialog } from "./player.js?v=03cbe208d0";
+import { animateSpring } from "./spring.js?v=03cbe208d0";
 export function wireFilters() {
     const toolbar = document.querySelector("[data-filters]");
     const status = toolbar?.querySelector("[data-filter-count]");
@@ -142,7 +142,9 @@ export function wireShotBreakdown() {
         if (dialog.open)
             return;
         content.replaceChildren();
-        trigger?.focus({ preventScroll: true });
+        const focus = document.activeElement;
+        if (focus === document.body || dialog.contains(focus))
+            trigger?.focus({ preventScroll: true });
         trigger = undefined;
     });
 }
