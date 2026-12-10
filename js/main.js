@@ -1,7 +1,7 @@
-import { bindDialog, wireDevices, wirePlayer } from "./player.js?v=12fe04bd49";
-import { motionAllowed, mountMotion } from "./motion.js?v=12fe04bd49";
-import { wireContact, wireFilters, wireGallery, wireShotBreakdown } from "./pages.js?v=12fe04bd49";
-import { wirePreviewVideos } from "./preview-video.js?v=12fe04bd49";
+import { bindDialog, wireDevices, wirePlayer } from "./player.js?v=4a9140c00d";
+import { motionAllowed, mountMotion } from "./motion.js?v=4a9140c00d";
+import { wireContact, wireFilters, wireGallery, wireShotBreakdown } from "./pages.js?v=4a9140c00d";
+import { wirePreviewVideos } from "./preview-video.js?v=4a9140c00d";
 function navigation() {
     const header = document.querySelector("#masthead");
     const progress = header?.querySelector(".progress i");
