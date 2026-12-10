@@ -1,42 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url>
-<loc>https://kukuhuang590-hub.github.io/</loc>
-</url>
-<url>
-<loc>https://kukuhuang590-hub.github.io/works/</loc>
-</url>
-<url>
-<loc>https://kukuhuang590-hub.github.io/studio/</loc>
-</url>
-<url>
-<loc>https://kukuhuang590-hub.github.io/contact/</loc>
-</url>
-<url>
-<loc>https://kukuhuang590-hub.github.io/works/life-jacket-v3/</loc>
-</url>
-<url>
-<loc>https://kukuhuang590-hub.github.io/works/kids-life-jacket/</loc>
-</url>
-<url>
-<loc>https://kukuhuang590-hub.github.io/works/poseidon/</loc>
-</url>
-<url>
-<loc>https://kukuhuang590-hub.github.io/works/garment-steamer/</loc>
-</url>
-<url>
-<loc>https://kukuhuang590-hub.github.io/works/handwarmer/</loc>
-</url>
-<url>
-<loc>https://kukuhuang590-hub.github.io/works/abo21/</loc>
-</url>
-<url>
-<loc>https://kukuhuang590-hub.github.io/works/abh01/</loc>
-</url>
-<url>
-<loc>https://kukuhuang590-hub.github.io/works/f09/</loc>
-</url>
-<url>
-<loc>https://kukuhuang590-hub.github.io/works/asw33-23/</loc>
-</url>
+  <url><loc>https://kukuhuang590-hub.github.io/</loc></url>
+  <url><loc>https://kukuhuang590-hub.github.io/work/</loc></url>
+  <url><loc>https://kukuhuang590-hub.github.io/services/</loc></url>
+  <url><loc>https://kukuhuang590-hub.github.io/about/</loc></url>
+  <url><loc>https://kukuhuang590-hub.github.io/contact/</loc></url>
+  <url><loc>https://kukuhuang590-hub.github.io/projects/life-jacket-v3/</loc></url>
+  <url><loc>https://kukuhuang590-hub.github.io/projects/kids-life-jacket/</loc></url>
+  <url><loc>https://kukuhuang590-hub.github.io/projects/poseidon/</loc></url>
+  <url><loc>https://kukuhuang590-hub.github.io/projects/garment-steamer/</loc></url>
+  <url><loc>https://kukuhuang590-hub.github.io/projects/handwarmer/</loc></url>
+  <url><loc>https://kukuhuang590-hub.github.io/projects/abo21/</loc></url>
+  <url><loc>https://kukuhuang590-hub.github.io/projects/abh01/</loc></url>
+  <url><loc>https://kukuhuang590-hub.github.io/projects/f09/</loc></url>
+  <url><loc>https://kukuhuang590-hub.github.io/projects/asw33-23/</loc></url>
 </urlset>
