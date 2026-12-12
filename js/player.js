@@ -1,5 +1,11 @@
+const rejectedHevc = new Set();
 function playbackSource(video, avc, hevc) {
-    return hevc && video.canPlayType('video/mp4; codecs="hvc1"') ? hevc : avc;
+    if (!hevc || rejectedHevc.has(hevc))
+        return avc;
+    // Some browsers need the complete profile from the MP4 hvcC box to recognize HEVC.
+    const level = hevc.endsWith("/handwarmer-hevc.mp4") ? 123 : 120;
+    const supported = video.canPlayType(`video/mp4; codecs="hvc1.1.6.L${level}.90"`) || video.canPlayType('video/mp4; codecs="hvc1"');
+    return supported ? hevc : avc;
 }
 export function bindDialog(dialog, onClose) {
     dialog.querySelector("[data-close]")?.addEventListener("click", () => dialog.close());
@@ -47,18 +53,18 @@ export function wirePlayer(beforeOpen) {
     let seek = null;
     let request = 0;
     let playOnLoad = true;
-    const load = (next, time, play, useAvc = false) => {
+    const load = (next, time, play) => {
         if (!selected)
             return;
         const current = ++request;
         quality = next;
-        seek = Math.max(0, time);
+        seek = Number.isFinite(time) ? Math.max(0, time) : 0;
         playOnLoad = play;
         status.textContent = "正在载入影片…";
         retry.hidden = true;
         choices.forEach((item) => item.setAttribute("aria-pressed", String(item.dataset.quality === quality)));
         video.preload = play ? "auto" : "metadata";
-        video.src = next === "original" ? selected.original : playbackSource(video, selected.avc, useAvc ? undefined : selected.hevc);
+        video.src = next === "original" ? selected.original : playbackSource(video, selected.avc, selected.hevc);
         if (play)
             void video.play().catch((error) => {
                 if (request !== current || !dialog.open || video.error || (error instanceof DOMException && error.name === "AbortError"))
@@ -67,10 +73,15 @@ export function wirePlayer(beforeOpen) {
             });
     };
     video.addEventListener("loadedmetadata", () => {
-        if (seek !== null && Math.abs(video.currentTime - seek) > .02)
-            video.currentTime = Math.min(seek, video.duration);
-        seek = null;
+        if (seek === null)
+            return;
+        const target = Math.min(seek, Math.max(0, video.duration - .1));
+        if (Math.abs(video.currentTime - target) > .02)
+            video.currentTime = target;
+        else
+            seek = null;
     });
+    video.addEventListener("seeked", () => { seek = null; });
     video.addEventListener("waiting", () => { if (selected)
         status.textContent = "正在缓冲…"; });
     for (const event of ["canplay", "playing", "seeked"]) {
@@ -80,8 +91,9 @@ export function wirePlayer(beforeOpen) {
     video.addEventListener("error", () => {
         if (!selected)
             return;
-        if (quality === "hd" && video.getAttribute("src") === selected.hevc) {
-            load("hd", seek ?? video.currentTime, playOnLoad && !document.hidden, true);
+        if (quality === "hd" && selected.hevc && video.getAttribute("src") === selected.hevc) {
+            rejectedHevc.add(selected.hevc);
+            load("hd", seek ?? video.currentTime, playOnLoad && !document.hidden);
             return;
         }
         status.textContent = "视频加载失败。";
@@ -122,10 +134,11 @@ export function wirePlayer(beforeOpen) {
         title.textContent = film.title;
         category.textContent = film.category;
         description.textContent = film.description;
+        choices.forEach((choice) => { choice.hidden = film.avc === film.original; });
         video.poster = film.poster;
         dialog.showModal();
         dialog.querySelector("[data-close]")?.focus({ preventScroll: true });
-        load("hd", 0, true);
+        load("hd", Number(opener.dataset.start ?? 0), true);
     });
 }
 export function wireDevices() {
@@ -208,6 +221,7 @@ export function wireDevices() {
             if (active !== device)
                 return;
             if (cover.dataset.hevc && video.getAttribute("src") === cover.dataset.hevc) {
+                rejectedHevc.add(cover.dataset.hevc);
                 device.resumeAt = video.currentTime;
                 playDevice(device, cover.href, !document.hidden);
                 return;

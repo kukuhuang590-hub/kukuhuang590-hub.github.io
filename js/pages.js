@@ -1,6 +1,6 @@
-import { motionAllowed, trackInteraction } from "./motion.js?v=4a9140c00d";
-import { bindDialog } from "./player.js?v=4a9140c00d";
-import { animateSpring } from "./spring.js?v=4a9140c00d";
+import { motionAllowed, trackInteraction } from "./motion.js?v=5060226a3c";
+import { bindDialog } from "./player.js?v=5060226a3c";
+import { animateSpring } from "./spring.js?v=5060226a3c";
 export function wireFilters() {
     const toolbar = document.querySelector("[data-filters]");
     const status = toolbar?.querySelector("[data-filter-count]");

@@ -1,7 +1,8 @@
-import { bindDialog, wireDevices, wirePlayer } from "./player.js?v=4a9140c00d";
-import { motionAllowed, mountMotion } from "./motion.js?v=4a9140c00d";
-import { wireContact, wireFilters, wireGallery, wireShotBreakdown } from "./pages.js?v=4a9140c00d";
-import { wirePreviewVideos } from "./preview-video.js?v=4a9140c00d";
+import { bindDialog, wireDevices, wirePlayer } from "./player.js?v=5060226a3c";
+import { mountMotion } from "./motion.js?v=5060226a3c";
+import { wireContact, wireFilters, wireGallery, wireShotBreakdown } from "./pages.js?v=5060226a3c";
+import { wirePreviewVideos } from "./preview-video.js?v=5060226a3c";
+import { mountPortfolio } from "./portfolio.js?v=5060226a3c";
 function navigation() {
     const header = document.querySelector("#masthead");
     const progress = header?.querySelector(".progress i");
@@ -67,51 +68,58 @@ function comparison() {
 function timeline() {
     const panel = document.querySelector("[data-timeline]");
     const range = panel?.querySelector("input");
-    const tracks = panel?.querySelector(".tracks");
     const time = panel?.querySelector("output");
-    if (!panel || !range || !tracks || !time)
+    const navigation = panel?.querySelector(".monitor-nav");
+    const position = panel?.querySelector("[data-monitor-index]");
+    const image = panel?.querySelector("[data-monitor-image]");
+    const title = panel?.querySelector("[data-monitor-title]");
+    const copy = panel?.querySelector("[data-monitor-copy]");
+    const play = panel?.querySelector("[data-monitor-play]");
+    if (!panel || !range || !time || !navigation || !position || !image || !title || !copy || !play)
         return;
     const clips = Array.from(panel.querySelectorAll("[data-seek]"));
+    if (!clips.length)
+        return;
     const duration = Number(range.max);
     const format = (value) => `${String(Math.floor(value / 60)).padStart(2, "0")}:${(value % 60).toFixed(1).padStart(4, "0")}`;
-    let userControl = false;
+    let active = 0;
     range.hidden = false;
-    function render(value) {
-        tracks?.style.setProperty("--position", `${value / duration * 100}%`);
-        if (time)
-            time.textContent = format(value);
-        const shot = clips.reduce((active, clip, index) => value >= Number(clip.dataset.seek) ? index : active, 0);
-        clips.forEach((clip, index) => index === shot ? clip.setAttribute("aria-current", "true") : clip.removeAttribute("aria-current"));
-    }
-    range.addEventListener("input", () => { userControl = true; render(Number(range.value)); });
-    for (const clip of clips) {
+    navigation.hidden = false;
+    const render = () => {
+        const value = range.valueAsNumber;
+        const shot = clips.reduce((previous, clip, index) => value >= Number(clip.dataset.seek) ? index : previous, 0);
+        const clip = clips[shot];
+        const label = clip.textContent.trim();
+        panel.style.setProperty("--position", `${value / duration * 100}%`);
+        time.textContent = format(value);
+        range.setAttribute("aria-valuetext", `${label}，${value} 秒`);
+        play.dataset.start = range.value;
+        play.hash = `t=${range.value}`;
+        if (shot === active)
+            return;
+        clips[active].removeAttribute("aria-current");
+        clip.setAttribute("aria-current", "true");
+        active = shot;
+        const frame = clip.querySelector("img");
+        if (frame)
+            image.src = frame.src;
+        image.alt = label;
+        title.textContent = label;
+        copy.textContent = clip.dataset.copy ?? "";
+        position.textContent = String(shot + 1).padStart(2, "0");
+    };
+    const seek = (index) => {
+        range.value = clips[(index + clips.length) % clips.length].dataset.seek ?? "0";
+        render();
+    };
+    range.addEventListener("input", render);
+    navigation.querySelector("[data-monitor-prev]")?.addEventListener("click", () => seek(active - 1));
+    navigation.querySelector("[data-monitor-next]")?.addEventListener("click", () => seek(active + 1));
+    clips.forEach((clip, index) => {
         clip.disabled = false;
-        clip.addEventListener("click", () => {
-            userControl = true;
-            range.value = clip.dataset.seek ?? "0";
-            render(Number(range.value));
-        });
-    }
-    const entered = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting)
-            return;
-        entered.disconnect();
-        if (!motionAllowed() || userControl)
-            return;
-        const started = performance.now();
-        function sweep(now) {
-            if (!motionAllowed() || userControl || !range)
-                return;
-            const portion = Math.min(1, (now - started) / 1400);
-            const cursor = Math.round(duration * (1 - (1 - portion) ** 3) * 10) / 10;
-            range.value = String(cursor);
-            render(cursor);
-            if (portion < 1)
-                requestAnimationFrame(sweep);
-        }
-        requestAnimationFrame(sweep);
-    }, { threshold: .45 });
-    entered.observe(panel);
+        clip.addEventListener("click", () => seek(index));
+    });
+    render();
 }
 function exclusiveQuestions() {
     const questions = Array.from(document.querySelectorAll(".faq-list details"));
@@ -128,6 +136,7 @@ comparison();
 timeline();
 exclusiveQuestions();
 wireFilters();
+mountPortfolio();
 wireContact();
 wireGallery();
 wireShotBreakdown();

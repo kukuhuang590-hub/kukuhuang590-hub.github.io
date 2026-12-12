@@ -1,0 +1,83 @@
+/* Full-bleed opener. Leave the product clear of the typography and controls. */
+.cinema {
+  --ink: #090a0e;
+  touch-action: pan-y pinch-zoom;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: clamp(640px, 94svh, 1040px);
+  background: var(--ink);
+}
+.cinema .hero-art { inset: 0 -15% 1% 25%; width: auto; mask-image: linear-gradient(90deg, transparent, black 32%); }
+.cinema .hero-art :is(img,video) { object-position: 48% 50%; }
+.cinema::after {
+  background: linear-gradient(0deg, var(--bg) 1%, #0b0b0ce8 10%, #090a0e00 43%, transparent 74%, #070910b5 99%),
+    linear-gradient(90deg, var(--ink) 1%, #090a0ef5 18%, #090a0e92 38%, #090a0e08 65%);
+}
+.hero-grid { display: flex; align-items: center; min-width: 0; padding-block: clamp(54px, 8svh, 100px) clamp(28px, 4svh, 58px); }
+.hero-copy { min-width: 0; }
+.reel-kicker { display: flex; align-items: center; gap: 14px; color: #dadbdc; font: 600 12px/1.5 var(--mono); letter-spacing: .13em; }
+.reel-kicker i { display: inline-block; width: 26px; height: 14px; transform: skewX(-22deg); margin-left: 3px; background: repeating-linear-gradient(90deg, var(--green) 0 5px, transparent 5px 9px); }
+.reel-kicker span { color: #74757e; }
+.cinema h1 { margin: clamp(21px, 3.2svh, 45px) 0 0 -.035em; font-size: clamp(73px, min(7.65vw, 13.1svh), 144px); line-height: 1.08; font-weight: 900; letter-spacing: -.023em; white-space: nowrap; }
+.cinema h1 em, .cinema h1 span { font-style: normal; color: var(--green); }
+.cinema .hero-lead { margin-top: clamp(18px, 2.8svh, 32px); font-size: clamp(15px, 1.24vw, 19px); line-height: 1.7; color: #d6d6d6; }
+.cinema .actions { gap: 29px; margin-top: clamp(25px, 4.2svh, 48px); }
+.reel-play, .reel-browse { align-items: center; min-height: 54px; font-size: 16px; font-weight: 700; }
+.reel-play { gap: 12px; justify-content: center; padding: 0 27px 0 21px; }
+.reel-browse { display: inline-flex; gap: 10px; color: var(--paper); font-weight: 500; }
+.reel-browse svg { transition: transform .35s var(--ease); }
+.reel-browse:hover { color: var(--green); }
+.reel-browse:hover svg { transform: translateY(4px); }
+.deck { display: grid; justify-items: end; align-content: end; padding-bottom: clamp(16px,3.5svh,48px); }
+.deck-caption, .deck-remote, .takes { display: flex; align-items: center; }
+.deck-caption { gap: 12px; font: 12px/1.3 var(--mono); color: #cccdd3; padding-right: 8px; }
+.deck-caption [data-sequence] { color: var(--green); }
+.deck-caption strong { color: #fff; font: 600 15px/1.4 Manrope,"PingFang SC","Microsoft YaHei",sans-serif; }
+.deck-caption [data-length] { border-left: 1px solid #ffffff55; padding-left: 12px; }
+.deck-remote { margin-right: -7px; }
+.deck-remote .clip-toggle { border: none; min-width: 44px; padding: 0; background: none; }
+.deck-remote .clip-toggle :is(.clip-play,.clip-pause) { color: var(--paper); }
+.deck-remote .clip-toggle:hover :is(.clip-play,.clip-pause) { color: var(--green); }
+.deck [data-loop-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.take { display: grid; align-items: center; position: relative; width: clamp(44px,4vw,64px); height: 44px; outline-offset: -1px; border-radius: 5px; }
+.take::before, .take::after { content: ""; position: absolute; left: 3px; right: 3px; height: 3px; border-radius: 3px; background: #ffffff50; transition: background .28s, transform .26s linear; }
+.take::after { transform-origin: left; transform: scaleX(0); }
+.take[aria-current]::before { background: #c6ff3d85; }
+.take[aria-current]::after { transform: scaleX(var(--elapsed,1)); background: var(--green); }
+.take:is(:hover,:focus-visible)::before { background: var(--paper); }
+.take span { display: none; }
+@media (hover:hover) and (pointer:fine) {
+  .take:not([aria-current]):hover span { display: block; background: #14161bf2; padding: 5px 10px; position: absolute; right: 0; top: 82%; border-radius: 6px; font-size: 12px; white-space: nowrap; }
+}
+@media (max-width: 940px) {
+  .cinema .hero-art { inset: 0 -14% 12% 18%; }
+  .cinema .hero-lead { max-width: 20em; }
+}
+@media (max-width: 720px), (max-aspect-ratio: 4/5) {
+  .cinema { min-height: max(632px, 92svh); grid-template-rows: 1fr auto; }
+  .cinema .hero-art { inset: 6% 0 auto; width: 100%; height: 53%; mask-image: linear-gradient(transparent, black 15%); }
+  .cinema .hero-art :is(img, video) { object-position: 48% center; }
+  .cinema::after { background: linear-gradient(180deg, var(--ink) 0%, #090a0edf 7%, transparent 19%, transparent 38%, #090a0e8a 46%, var(--ink) 59%, var(--bg)); }
+  .hero-grid { padding-block: clamp(170px, 33svh, 400px) 18px; align-items: end; }
+  .reel-kicker { font-size: 10px; gap: 9px; }
+  .reel-kicker i { width: 20px; height: 11px; background-size: 7px; }
+  .cinema h1 { font-size: clamp(51px, min(16vw, 8.6svh), 85px); margin-top: 15px; line-height: 1.07; }
+  .cinema .hero-lead { max-width: 27em; font-size: 14px; margin-top: 14px; }
+  .cinema .actions { gap: 23px; margin-top: 19px; }
+  .cinema .actions a { min-height: 46px; font-size: 14px; gap: 7px; }
+  .cinema .reel-play { padding: 0 19px 0 13px; }
+  .deck { padding-bottom: 9px; display: flex; justify-content: space-between; align-items: center; }
+  .deck-caption { padding: 0; gap: 8px; }
+  .deck-caption strong { font-size: 13px; }
+  .deck-caption [data-length] { display: none; }
+  .take { width: clamp(30px, 8vw, 44px); }
+}
+@media (max-width: 460px) {
+  .deck-caption [data-sequence] { display: none; }
+  .deck-remote .clip-toggle { min-width: 36px; }
+}
+@media (max-width: 370px) {
+  .cinema .hero-lead { font-size: 13px; }
+  .take { width: 26px; }
+  .deck-caption strong { font-size: 12px; }
+}

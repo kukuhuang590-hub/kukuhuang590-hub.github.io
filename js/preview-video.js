@@ -1,3 +1,4 @@
+import { mountReel } from "./reel.js?v=5060226a3c";
 export function wirePreviewVideos() {
     const previews = [];
     for (const container of document.querySelectorAll("[data-loop-preview]")) {
@@ -44,24 +45,42 @@ export function wirePreviewVideos() {
             paintControl(preview);
         }
     }
+    function waitForCover(preview) {
+        if (!preview.inView || preview.waitingForPoster)
+            return;
+        preview.waitingForPoster = true;
+        const source = preview.source;
+        void preview.poster.decode().catch(() => { }).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+            if (preview.source !== source)
+                return;
+            preview.posterPainted = true;
+            sync();
+        })));
+    }
     const observer = new IntersectionObserver((entries) => {
         for (const { target, intersectionRatio } of entries) {
             const preview = previews.find(({ video }) => video === target);
             if (!preview)
                 continue;
             preview.inView = intersectionRatio >= .28;
-            if (!preview.inView || preview.waitingForPoster)
-                continue;
-            preview.waitingForPoster = true;
-            void preview.poster.decode().catch(() => { }).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
-                preview.posterPainted = true;
-                sync();
-            })));
+            waitForCover(preview);
         }
         sync();
     }, { threshold: .28 });
     for (const preview of previews) {
         const { video, toggle, container } = preview;
+        if (container.classList.contains("cinema"))
+            mountReel(container, video, (source, poster) => {
+                video.pause();
+                video.removeAttribute("src");
+                video.load();
+                container.removeAttribute("data-loop-ready");
+                video.dataset.loopSrc = preview.source = source;
+                preview.waitingForPoster = preview.posterPainted = false;
+                preview.poster.src = poster;
+                waitForCover(preview);
+                paintControl(preview);
+            });
         toggle.hidden = false;
         toggle.addEventListener("click", () => { preview.intent = video.paused; sync(); });
         video.addEventListener("playing", () => { container.setAttribute("data-loop-ready", ""); paintControl(preview); });

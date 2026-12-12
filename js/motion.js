@@ -1,11 +1,10 @@
-import { animateSpring, springEasing, stagger } from "./spring.js?v=4a9140c00d";
-import { mountDepth } from "./stage-motion.js?v=4a9140c00d";
+import { animateSpring, springEasing, stagger } from "./spring.js?v=5060226a3c";
+import { mountDepth } from "./stage-motion.js?v=5060226a3c";
 const preference = matchMedia("(prefers-reduced-motion: reduce)");
 const desktop = matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine)");
 const finePointer = matchMedia("(pointer: fine)");
 const root = document.documentElement;
 const counted = new WeakSet();
-const completedExports = new WeakSet();
 const completedHeroArt = new WeakSet();
 const interactionAnimations = new Set();
 export const motionAllowed = () => !preference.matches && !document.hidden;
@@ -70,26 +69,11 @@ function mountLoops(allowed, signal) {
     const ribbons = Array.from(document.querySelectorAll("[data-marquee]"));
     const effects = new Map();
     const visible = new Set();
-    const exportFill = document.querySelector("[data-export-fill]");
-    const exportValue = document.querySelector("[data-export-value]");
-    let exportAnimation;
-    let scheduled = 0;
     function add(target, frames, timing, desktopOnly) {
         const animation = new Animation(new KeyframeEffect(target, frames, timing), document.timeline);
         effects.set(target, { animation, desktopOnly });
         observer.observe(target);
         return animation;
-    }
-    function paintExport() {
-        scheduled = 0;
-        if (!exportAnimation || !exportValue)
-            return;
-        const progress = exportAnimation.effect?.getComputedTiming().progress;
-        const label = `${Math.round(100 * (progress ?? 1))}%`;
-        if (exportValue.textContent !== label)
-            exportValue.textContent = label;
-        if (exportAnimation.playState === "running" && allowed())
-            scheduled = requestAnimationFrame(paintExport);
     }
     function sync() {
         for (const [target, { animation, desktopOnly }] of effects) {
@@ -103,14 +87,6 @@ function mountLoops(allowed, signal) {
             }
             else if (animation.playState === "running")
                 animation.pause();
-        }
-        if (exportAnimation?.playState === "running") {
-            if (!scheduled)
-                scheduled = requestAnimationFrame(paintExport);
-        }
-        else if (scheduled) {
-            cancelAnimationFrame(scheduled);
-            scheduled = 0;
         }
     }
     const observer = new IntersectionObserver((entries) => {
@@ -127,38 +103,6 @@ function mountLoops(allowed, signal) {
             continue;
         const settle = add(art, [{ transform: "scale(1.05)" }, { transform: "scale(1)" }], { duration: 8000, easing: "ease-out", fill: "forwards" }, true);
         settle.addEventListener("finish", () => completedHeroArt.add(art), { once: true });
-    }
-    for (const reel of document.querySelectorAll(".hero-reel")) {
-        const face = reel.querySelector(".reel-icon");
-        const ring = reel.querySelector(".reel-ring");
-        add(reel, [{ transform: "translateY(0)" }, { transform: "translateY(-8px)" }, { transform: "translateY(0)" }], { duration: 3600, iterations: Infinity, easing: "ease-in-out" }, true);
-        if (face)
-            add(face, [{ transform: "scale(1)" }, { transform: "scale(1.06)" }, { transform: "scale(1)" }], { duration: 2800, iterations: Infinity, easing: "ease-in-out" }, true);
-        if (ring)
-            add(ring, [{ opacity: .29, transform: "scale(1)" }, { opacity: 0, transform: "scale(1.15)" }], { delay: -850, duration: 3000, iterations: Infinity, easing: "ease-out" }, true);
-    }
-    for (const card of document.querySelectorAll(".render-slot")) {
-        add(card, [{ transform: "translateY(0)" }, { transform: "translateY(-8px)" }, { transform: "translateY(0)" }], { delay: 550, duration: 3900, iterations: Infinity, easing: "ease-in-out" }, true);
-    }
-    for (const preview of document.querySelectorAll(".render-preview img")) {
-        add(preview, [{ transform: "scale(1.03)" }, { transform: "scale(1.08)" }], { duration: 9000, easing: "ease-in-out", fill: "forwards" }, false);
-    }
-    for (const play of document.querySelectorAll(".render-preview-play")) {
-        add(play, [{ transform: "scale(1)" }, { transform: "scale(1.05)" }, { transform: "scale(1)" }], { delay: -660, duration: 2800, iterations: Infinity, easing: "ease-in-out" }, false);
-    }
-    document.querySelectorAll(".render-wave i").forEach((bar, index) => {
-        add(bar, [{ transform: "scaleY(.74)" }, { transform: "scaleY(1)" }, { transform: "scaleY(.74)" }], { delay: index * -295, duration: 2400 + index * 105, iterations: Infinity, easing: "ease-in-out" }, false);
-    });
-    if (exportFill && exportValue && !completedExports.has(exportFill)) {
-        exportAnimation = add(exportFill, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 4400, easing: "cubic-bezier(.2,.65,.36,1)", fill: "both" }, false);
-        exportAnimation.addEventListener("finish", () => {
-            completedExports.add(exportFill);
-            exportValue.textContent = "100%";
-        }, { once: true });
-        if (allowed()) {
-            exportAnimation.currentTime = 0;
-            paintExport();
-        }
     }
     const resize = new ResizeObserver((entries) => {
         for (const { target, borderBoxSize } of entries) {
@@ -183,11 +127,8 @@ function mountLoops(allowed, signal) {
     signal.addEventListener("abort", () => {
         resize.disconnect();
         observer.disconnect();
-        cancelAnimationFrame(scheduled);
         for (const { animation } of effects.values())
             animation.cancel();
-        if (exportValue)
-            exportValue.textContent = "100%";
     }, { once: true });
     return sync;
 }

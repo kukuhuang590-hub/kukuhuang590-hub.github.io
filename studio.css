@@ -1,0 +1,227 @@
+:is([data-route="/about/"], [data-route="/services/"]) .studio-lead {
+  display: grid;
+  grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 88px);
+  margin-block: clamp(40px, 5vw, 80px) clamp(72px, 8vw, 128px);
+}
+:where([data-route="/about/"], [data-route="/services/"]) .studio-lead .studio-intro { display: grid; justify-items: start; gap: clamp(20px, 2vw, 30px); }
+:where([data-route="/about/"], [data-route="/services/"]) .studio-lead .studio-intro .index-label { display: flex; align-items: center; gap: 12px; letter-spacing: .1em; }
+:where([data-route="/about/"], [data-route="/services/"]) .studio-lead .studio-intro .index-label::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+:where([data-route="/about/"], [data-route="/services/"]) .studio-lead .studio-intro h1 {
+  font-size: clamp(52px, 7.3vw, 106px);
+  line-height: 1.06;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+:where([data-route="/about/"], [data-route="/services/"]) .studio-lead .studio-intro em { font-style: normal; color: var(--green); }
+:where([data-route="/about/"], [data-route="/services/"]) .studio-lead .studio-intro p:not(.index-label) {
+  color: var(--muted);
+  max-width: 25em;
+  text-wrap: pretty;
+  font-size: clamp(15px, 1.35vw, 18px);
+  line-height: 1.8;
+}
+:where([data-route="/about/"], [data-route="/services/"]) .studio-lead .studio-intro .actions { margin-top: 6px; }
+:where([data-route="/about/"], [data-route="/services/"]) .studio-lead .studio-intro .action + .action { border-color: transparent; }
+
+[data-route="/services/"] .studio-cuts {
+  display: flex;
+  gap: clamp(6px, .8vw, 13px);
+  padding-block: 5%;
+  aspect-ratio: 1.21;
+}
+:where([data-route="/services/"]) .studio-cuts a {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  background: #12141a;
+  border-radius: 12px;
+  transition: flex-grow .48s var(--ease), translate .5s var(--ease);
+}
+:where([data-route="/services/"]) .studio-cuts a:first-child { translate: 0 7%; }
+:where([data-route="/services/"]) .studio-cuts a:nth-child(2) { translate: 0 -7%; }
+:where([data-route="/services/"]) .studio-cuts a:nth-child(3) { translate: 0 1%; }
+:where([data-route="/services/"]) .studio-cuts img { position: absolute; width: 100%; height: 100%; object-position: 49% center; }
+:where([data-route="/services/"]) .studio-cuts a:nth-child(2) img { object-position: 52% center; }
+:where([data-route="/services/"]) .studio-cuts a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #07080a 0, #07080ae6 9%, transparent 32%);
+  border: 1px solid #ffffff18;
+  border-radius: inherit;
+}
+:where([data-route="/services/"]) .studio-cuts a span {
+  position: absolute;
+  z-index: 1;
+  inset: auto 10% 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--paper);
+}
+:where([data-route="/services/"]) .studio-cuts a svg { color: var(--green); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :where([data-route="/services/"]) .studio-cuts a:is(:focus-visible, :hover) { flex-grow: 1.75; translate: 0 -3%; }
+}
+[data-route="/services/"] .service-offer { padding-top: 0; }
+[data-route="/services/"] .studio-skip { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 14px; }
+[data-route="/services/"] .studio-skip:is(:hover, :focus-visible), :where([data-route="/services/"]) .studio-skip svg { color: var(--green); }
+:where([data-route="/services/"]) .service-offer .services-grid { display: block; }
+:where([data-route="/services/"]) .service-offer .service {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  grid-template-rows: auto;
+  align-items: center;
+  gap: clamp(22px, 4.5vw, 72px);
+  padding: clamp(24px, 3.5vw, 52px) 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+:where([data-route="/services/"]) .service-offer .service-media { aspect-ratio: 16/9; }
+:where([data-route="/services/"]) .service-offer .service-media > :is(span,small) { border-radius: 4px; padding-inline: 9px; }
+:where([data-route="/services/"]) .service-offer .service-media > span { right: 10px; left: auto; }
+:where([data-route="/services/"]) .service-offer .service-media > small { right: 10px; left: auto; }
+:where([data-route="/services/"]) .service-offer .service-body { padding: 0; display: grid; grid-template-columns: 1fr auto; }
+:where([data-route="/services/"]) .service-offer .service-body > :is(ul, h3, .service-film), :where([data-route="/services/"]) .service-offer .service-shots { grid-column: 1 / -1; }
+:where([data-route="/services/"]) .service-offer .service-body > ul { gap: 16px; }
+:where([data-route="/services/"]) .service-offer .service-body > ul > li { background: transparent; border-radius: 0; padding: 0; color: var(--green); }
+:where([data-route="/services/"]) .service-offer .service-body > ul > li + li::before { content: "/"; color: var(--subtle); margin-right: 16px; }
+:where([data-route="/services/"]) .service-offer .service-body h3 { font-size: clamp(23px, 2.7vw, 40px); letter-spacing: -.04em; }
+:where([data-route="/services/"]) .service-offer .service-link svg { width: 24px; height: 24px; }
+:where([data-route="/services/"]) .service-offer .service-link::after { border-radius: 0; }
+:where([data-route="/services/"]) .service-offer .service-film span { color: inherit; }
+:where([data-route="/services/"]) .service-offer .service-breakdown { display: contents; }
+:where([data-route="/services/"]) .service-offer .service-shots { margin-block: clamp(14px, 1.6vw, 24px); }
+:where([data-route="/services/"]) .service-offer .service-shots li {
+  background: #14161b;
+  border: 0;
+  border-left: 2px solid #96a8ca60;
+  border-radius: 0 8px 8px 0;
+  padding: 13px 18px 15px;
+}
+:where([data-route="/services/"]) .service-offer .service-shots strong { font-size: 16px; }
+:where([data-route="/services/"]) .service-offer .service-shots li p { font-size: 14px; }
+:where([data-route="/services/"]) .service-offer .service-shot-link { margin-top: 0; justify-self: start; background: transparent; gap: 18px; padding-inline: 16px; }
+:where([data-route="/services/"]) .service-offer .service-shot-link:is(:hover,:focus-visible) { background: #1d2317; }
+:where([data-route="/services/"]) .service-offer .service-meta { border-top: 0; }
+[data-route="/services/"] .shot-dialog { background: #101217; }
+[data-route="/services/"] .shot-dialog .dialog-head { background: linear-gradient(105deg, #20232d, #121418); }
+[data-route="/services/"] .cooperation {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(50px, 7vw, 104px);
+}
+:where([data-route="/services/"]) .cooperation .section-heading { text-align: start; justify-items: start; }
+:where([data-route="/services/"]) .cooperation .section-heading .subcopy { max-width: none; }
+:where([data-route="/services/"]) .cooperation .delivery-card { background: #13151b; border-radius: 16px; gap: 20px; padding: clamp(20px, 3vw, 44px); }
+:where([data-route="/services/"]) .cooperation .delivery-stages { gap: 0; counter-reset: stage; }
+:where([data-route="/services/"]) .cooperation .delivery-stages > div {
+  border: 0;
+  border-radius: 0;
+  padding: 16px 0;
+  background: transparent;
+  border-top: 1px solid var(--line);
+}
+:where([data-route="/services/"]) .cooperation .delivery-stages dt::before { counter-increment: stage; content: "0" counter(stage) " / "; }
+:where([data-route="/services/"]) .cooperation .delivery-card--terms { background: radial-gradient(ellipse at top right, #263126, transparent 67%), #121518; }
+:where([data-route="/services/"]) .cooperation .revision-term { font-size: clamp(22px, 2.25vw, 32px); }
+:where([data-route="/services/"]) .cooperation .revision-term strong { font-size: 1.45em; letter-spacing: -.04em; }
+
+[data-route="/about/"] .studio-lead { grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); }
+[data-route="/about/"] .studio-intro h1 { font-size: clamp(52px, 6.7vw, 96px); line-height: 1.12; }
+[data-route="/about/"] .studio-intro em { font-size: 1.37em; letter-spacing: -.052em; }
+[data-route="/about/"] .studio-intro h1 span { color: var(--green); }
+[data-route="/about/"] .story-art {
+  aspect-ratio: 1;
+  background: radial-gradient(circle closest-side, #333c53, #202432 58%, transparent);
+  border: 0;
+  border-radius: 0;
+}
+[data-route="/about/"] .story-art svg { width: 100%; height: 100%; transition: rotate .8s var(--ease); }
+[data-route="/about/"] .story-art img {
+  inset: 10% 0;
+  height: 80%;
+  object-fit: contain;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-route="/about/"] .story-art:hover svg { rotate: 16deg; }
+}
+[data-route="/about/"] .about-story { border-top: 1px solid var(--line); padding-top: clamp(34px, 5vw, 72px); align-items: start; }
+[data-route="/about/"] .about-story .index-label { margin: 0; color: var(--green); }
+[data-route="/about/"] .about-story h2 wbr { display: none; }
+[data-route="/about/"] .about-story h2 span { display: block; }
+[data-route="/about/"] .about-story > div:not(.section-heading) p { margin: 0; line-height: 1.95; }
+[data-route="/about/"] .about-story > div:not(.section-heading) p + p { margin-top: 16px; }
+[data-route="/about/"] .about-story p a { color: var(--paper); white-space: nowrap; border-bottom: 1px solid #c6ff3d70; }
+[data-route="/about/"] .about-story p a:is(:hover, :focus-visible), [data-route="/about/"] .about-story p svg { color: var(--green); }
+[data-route="/about/"] .about-stats .stats { background: #121419; border-radius: 16px; }
+[data-route="/about/"] :is(.principles, .creative-analysis, .journey) {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 72px);
+}
+[data-route="/about/"] :is(.principles, .creative-analysis) .section-heading { text-align: start; justify-items: start; }
+[data-route="/about/"] .scope-grid { display: block; margin: 0; }
+[data-route="/about/"] .scope-grid article {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 9px 16px;
+  padding: 23px 14px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background-color: transparent;
+}
+[data-route="/about/"] .scope-grid article:last-child { border-bottom: 1px solid var(--line); }
+[data-route="/about/"] .scope-grid article .index-label { grid-row: span 2; margin-top: 5px; }
+[data-route="/about/"] .scope-grid article p { line-height: 1.8; }
+[data-route="/about/"] .scope-grid article:hover { background-color: #20231e; }
+[data-route="/about/"] .journey-list { gap: 4px; }
+[data-route="/about/"] .journey-list li { padding: 10px 16px 19px; border: 0; border-radius: 0; background: transparent; }
+[data-route="/about/"] .journey-list li::before { top: 21px; }
+[data-route="/about/"] .journey-list time { gap: 3px; color: var(--muted); }
+[data-route="/about/"] .journey-list time strong { font-size: 16px; color: var(--paper); }
+[data-route="/about/"] .journey-list h3 a::after { content: ""; position: absolute; inset: 0; }
+[data-route="/about/"] .journey-list li:hover time strong { color: var(--green); }
+[data-route="/about/"] .tool-list { gap: 10px 12px; margin-block: 28px 40px; }
+[data-route="/about/"] .tool-list li { background: #14161b; border-radius: 8px; padding: 10px 12px; }
+[data-route="/about/"] .tool-list li::before { display: inline-block; margin-right: 10px; color: var(--green); font: 11px/1.3 var(--mono); }
+[data-route="/about/"] .tool-list li:nth-child(-n+3)::before { content: "生图"; }
+[data-route="/about/"] .tool-list li:nth-child(n+4):nth-child(-n+6)::before { content: "视频"; }
+[data-route="/about/"] .tool-list li:nth-child(7)::before { content: "修图"; }
+[data-route="/about/"] .tool-list li:nth-child(8)::before { content: "剪辑"; }
+[data-route="/about/"] .tool-list li:nth-child(9)::before { content: "提案"; }
+
+@media (max-width: 900px) {
+  :where([data-route="/about/"], [data-route="/services/"]) .studio-lead .studio-intro .action { padding-inline: 11px; gap: 9px; }
+  [data-route="/about/"] :is(.principles, .creative-analysis, .journey) { grid-template-columns: 1fr; }
+  :where([data-route="/services/"]) .service-offer .service { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); }
+}
+@media (max-width: 740px) {
+  :is([data-route="/about/"], [data-route="/services/"]) .studio-lead {
+    grid-template-columns: 1fr;
+    margin-block: 42px 60px;
+  }
+  :where([data-route="/about/"], [data-route="/services/"]) .studio-lead .studio-intro h1 { font-size: clamp(56px, 13.9vw, 84px); }
+  [data-route="/about/"] .studio-intro h1 { font-size: clamp(52px, 12.5vw, 78px); }
+  [data-route="/about/"] .story-art { width: min(100%, 420px); justify-self: center; }
+  [data-route="/about/"] .scope-grid article { grid-template-columns: 23px 1fr; gap: 8px 10px; padding-inline: 0; }
+  [data-route="/about/"] .journey-list li { gap: 8px; padding-inline: 6px 0; }
+  [data-route="/about/"] .about-story, :where([data-route="/services/"]) .service-offer .service, :where([data-route="/services/"]) .cooperation .cooperation-grid { grid-template-columns: minmax(0, 1fr); }
+  [data-route="/services/"] .studio-cuts { aspect-ratio: 1.4; }
+  :where([data-route="/services/"]) .studio-cuts a span { font-size: 12px; }
+  :where([data-route="/services/"]) .service-offer .section-row { align-items: start; flex-direction: column; margin-bottom: 14px; gap: 8px; }
+  :where([data-route="/services/"]) .service-offer .service { padding-block: 25px; }
+  :where([data-route="/services/"]) .service-offer .service-shot-link { padding-inline: 10px; gap: 8px; }
+  :where([data-route="/services/"]) .cooperation .delivery-card { gap: 14px; }
+}
+@media (max-width: 374px) {
+  [data-route="/about/"] .studio-intro p br { display: none; }
+}
